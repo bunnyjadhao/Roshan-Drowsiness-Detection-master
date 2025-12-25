@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drowsiness Detection - Live Stream</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Glow animation (@keyframes) hata diya gaya hai */
+
+        body {
+            /* Naya "Poppins" font apply kiya hai */
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e; 
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #1a1a2e; /* Dark background color */
+            background-image: none;
+            z-index: -1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        h1 {
+            /* * YAHAN BADLAAV KIYA GAYA HAI (v17)
+             * Glow animation hata kar 'Classic' Gradient add kiya hai
+            */
+            font-size: 3.2em; /* Font size thoda refine kiya */
+            font-weight: 600; /* Font ko thoda bold kiya */
+            letter-spacing: 1.5px;
+            text-align: center;
+            margin-bottom: 30px;
+            
+            /* Naya Gradient Text */
+            background: linear-gradient(45deg, #FFFFFF, #b3e5fc); /* White se Light Blue */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* Halka sa shadow taaki text "pop" ho */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); 
+            
+            /* Glow animation (animation: glow...) hata diya gaya hai */
+        }
+        
+        .video-container {
+            border: 5px solid #007bff; /* Bright blue border */
+            border-radius: 15px; 
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+            width: 640px; 
+            height: 480px;
+            background-color: #000;
+        }
+        
+        img {
+            width: 100%;
+            height: 100%;
+            display: block; 
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="particles-js"></div>
+
+    <div class="content">
+        <h1>Real-time Drowsiness Detection</h1>
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" alt="Live Video Stream">
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 6, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "repulse" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "repulse": { "distance": 100, "duration": 0.4 },
+                    "push": { "particles_nb": 4 }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+    
+</body>
+</html>
